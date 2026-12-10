@@ -1,0 +1,24 @@
+name: Build Lumora Setup
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: lumora-installer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: lumora-installer/src-tauri
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+      - name: Build
+        run: cargo tauri build --no-bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lumora-Setup
+          path: lumora-installer/src-tauri/target/release/lumora-setup.exe
