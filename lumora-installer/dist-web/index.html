@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumora Setup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="grid"></div></div>
+
+<div class="app">
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="tb-brand" data-tauri-drag-region><span class="tb-dot"></span>Lumora Setup</div>
+    <div class="tb-actions">
+      <button id="btn-min" aria-label="Minimieren"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+      <button id="btn-close" class="close" aria-label="Schließen"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1 Willkommen -->
+    <section class="screen active" data-screen="welcome">
+      <div class="logo big">
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+          <rect x="8" y="8" width="104" height="104" rx="30" fill="url(#lg)"/>
+          <path d="M44 32v50a6 6 0 0 0 6 6h28" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h1>Willkommen bei <span class="grad">Lumora</span></h1>
+      <p class="sub">Dein Konto, deine Freunde, deine Spiele – alles an einem Ort. Die Installation dauert nur einen Moment.</p>
+      <div class="pill" id="ver-pill" hidden><span class="live"></span><span id="ver-text"></span></div>
+      <div class="actions">
+        <button class="btn primary" id="btn-install">Jetzt installieren</button>
+      </div>
+      <p class="fine">Mit der Installation lädst du automatisch die neueste Version.</p>
+    </section>
+
+    <!-- 2 Installation -->
+    <section class="screen" data-screen="install">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+          <circle class="track" cx="60" cy="60" r="54"/>
+          <circle class="bar" id="ring-bar" cx="60" cy="60" r="54"/>
+        </svg>
+        <div class="ring-text"><b id="pct">0</b><small>%</small></div>
+      </div>
+      <h2 id="stage-title">Verbinde …</h2>
+      <p class="sub" id="stage-sub">Einen Moment bitte.</p>
+      <div class="bar-line"><i id="bar-fill"></i></div>
+      <p class="fine" id="bytes">&nbsp;</p>
+    </section>
+
+    <!-- 3 Fertig -->
+    <section class="screen" data-screen="done">
+      <div class="check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
+      <h1>Alles <span class="grad">bereit!</span></h1>
+      <p class="sub">Lumora ist installiert. Möchtest du eine kurze Tour durch die wichtigsten Funktionen?</p>
+      <label class="check-row"><input type="checkbox" id="chk-launch" checked><span class="box"></span>Lumora nach dem Beenden starten</label>
+      <div class="actions">
+        <button class="btn ghost" id="btn-skip">Überspringen</button>
+        <button class="btn primary" id="btn-tour">Tour starten</button>
+      </div>
+    </section>
+
+    <!-- 4 Tutorial -->
+    <section class="screen" data-screen="tutorial">
+      <div class="slides" id="slides"></div>
+      <div class="actions">
+        <button class="btn ghost" id="btn-back">Zurück</button>
+        <button class="btn primary" id="btn-next">Weiter</button>
+      </div>
+    </section>
+
+    <!-- Fehler -->
+    <section class="screen" data-screen="error">
+      <div class="check err"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M18 18l16 16M34 18L18 34"/></svg></div>
+      <h2>Das hat nicht geklappt</h2>
+      <p class="sub">Prüfe deine Internetverbindung und versuche es noch einmal.</p>
+      <p class="errmsg" id="errmsg"></p>
+      <div class="actions"><button class="btn primary" id="btn-retry">Erneut versuchen</button></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="dots" id="dots"></div>
+    <span class="foot-note">© 2026 Lumora</span>
+  </footer>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
